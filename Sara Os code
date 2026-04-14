@@ -1,0 +1,45 @@
+public class ChildProcess {
+    public static void main(String[] args) {
+        System.out.println("Child Process Started...");
+        
+        // Simulating some work
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Child Process Running: Step " + i);
+        }
+
+        System.out.println("Child Process Completed.");
+    }
+}
+import java.io.*;
+
+public class ParentProcess {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Parent Process Started...");
+
+            // Create child process
+            ProcessBuilder pb = new ProcessBuilder("java", "ChildProcess");
+            pb.redirectErrorStream(true);
+
+            Process process = pb.start();
+
+            // Read child output
+            BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(process.getInputStream()));
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            // Wait for child to finish
+            int exitCode = process.waitFor();
+
+            System.out.println("Child Process exited with code: " + exitCode);
+            System.out.println("Parent Process Completed.");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
